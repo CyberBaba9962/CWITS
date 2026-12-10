@@ -1,0 +1,122 @@
+<odoo>
+  <template id="homepage" name="CWITS Homepage">
+    <t t-call="website.layout">
+      <t t-set="title">CYBER WORLD IT SECTOR | Digital Solutions</t>
+      <div id="wrap" class="cwits-site">
+        <section class="cwits-hero">
+          <div class="container">
+            <nav class="cwits-nav">
+              <a href="/" class="cwits-brand">
+                <img src="/cwits_website/static/src/img/cwits-logo.png" alt="CWITS Logo"/>
+                <span>CYBER WORLD <b>IT SECTOR</b></span>
+              </a>
+              <div class="cwits-navlinks">
+                <a href="/">Home</a><a href="#pdf-tools">PDF Tools</a>
+                <a href="#services">Services</a><a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+                <button type="button" id="cwits-lang" class="cwits-lang">हिन्दी</button>
+              </div>
+            </nav>
+            <div class="cwits-hero-grid">
+              <div>
+                <span class="cwits-kicker">SMART DIGITAL SOLUTIONS</span>
+                <h1 data-en="Technology that works for you." data-hi="आपके लिए काम करने वाली तकनीक।">Technology that works for you.</h1>
+                <p data-en="PDF tools, AI-powered productivity and affordable website development — all in one place."
+                   data-hi="PDF टूल्स, AI सुविधाएँ और किफायती वेबसाइट डेवलपमेंट — सब एक ही जगह।">
+                   PDF tools, AI-powered productivity and affordable website development — all in one place.
+                </p>
+                <div class="cwits-actions">
+                  <a class="cwits-btn primary" href="#pdf-tools">Explore PDF Tools</a>
+                  <a class="cwits-btn secondary" href="#order">Order a Website</a>
+                </div>
+                <div class="cwits-trust"><span>✓ Secure workflows</span><span>✓ Mobile friendly</span><span>✓ Hindi & English</span></div>
+              </div>
+              <div class="cwits-hero-art">
+                <div class="cwits-orbit orbit-one"></div><div class="cwits-orbit orbit-two"></div>
+                <div class="cwits-core"><span>CWITS</span><small>Digital Workspace</small></div>
+                <div class="cwits-float f1">PDF Tools</div><div class="cwits-float f2">AI Assistant</div>
+                <div class="cwits-float f3">Web Development</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cwits-section" id="pdf-tools">
+          <div class="container">
+            <div class="cwits-section-head"><span class="cwits-kicker">ALL-IN-ONE PDF WORKSPACE</span>
+              <h2>Powerful PDF Tools</h2><p>Choose a tool to get started. Tool processing is being enabled in stages.</p></div>
+            <div class="cwits-tool-grid">
+              <t t-foreach="[
+                ('Organize PDF',['Merge PDF','Split PDF','Remove pages','Extract pages']),
+                ('Optimize & Repair',['Scan to PDF','Optimize PDF','Compress PDF','Repair PDF','OCR PDF']),
+                ('Convert to PDF',['JPG to PDF','Word to PDF','PowerPoint to PDF','Excel to PDF','HTML to PDF']),
+                ('Convert from PDF',['PDF to JPG','PDF to Word','PDF to PowerPoint','PDF to Excel','PDF to PDF/A']),
+                ('Edit PDF',['Rotate PDF','Add page numbers','Add watermark','Crop PDF','PDF Forms']),
+                ('PDF Security',['Unlock PDF','Protect PDF','Sign PDF','Redact PDF','Compare PDF']),
+                ('PDF Intelligence',['AI Summarizer','Translate PDF','PDF to Markdown'])
+              ]" t-as="group">
+                <article class="cwits-tool-card">
+                  <h3><t t-esc="group[0]"/></h3>
+                  <ul><t t-foreach="group[1]" t-as="tool"><li><a href="#contact"><span>↗</span><t t-esc="tool"/></a></li></t></ul>
+                </article>
+              </t>
+            </div>
+          </div>
+        </section>
+
+        <section class="cwits-section cwits-soft" id="services">
+          <div class="container">
+            <div class="cwits-section-head"><span class="cwits-kicker">BUILD YOUR DIGITAL PRESENCE</span>
+              <h2>Website Development Services</h2><p>Design and development charges are separate from domain, hosting and third-party subscriptions.</p></div>
+            <div class="cwits-service-grid">
+              <article><div class="cwits-service-icon">W</div><h3>WordPress</h3><p>Business, portfolio, blog and corporate websites.</p></article>
+              <article><div class="cwits-service-icon">S</div><h3>Shopify</h3><p>Online stores, product catalogs and e-commerce design.</p></article>
+              <article><div class="cwits-service-icon">&lt;/&gt;</div><h3>HTML, CSS & JavaScript</h3><p>Custom responsive websites and landing pages.</p></article>
+              <article><div class="cwits-service-icon">Py</div><h3>PHP & Python</h3><p>Backend systems, automation and web applications.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="cwits-section" id="pricing">
+          <div class="container cwits-price-band">
+            <div><span class="cwits-kicker">CLEAR & TRANSPARENT</span><h2>Affordable website design</h2>
+              <p>Get a design and development quote based on your requirements. Domain, hosting, paid themes, plugins and external API charges are billed separately.</p></div>
+            <a href="#order" class="cwits-btn primary">Get a Quote</a>
+          </div>
+        </section>
+
+        <section class="cwits-section cwits-soft" id="order">
+          <div class="container cwits-order-layout">
+            <div><span class="cwits-kicker">START YOUR PROJECT</span><h2>Order a Website</h2>
+              <p>Share your requirements. Our team will contact you with the next steps and a quotation.</p>
+              <p><b>Email:</b> cyber9962@gmail.com</p>
+              <p><b>Domain & hosting:</b> Purchased separately by the customer. <a href="https://www.godaddy.com/" target="_blank" rel="noopener">Visit GoDaddy</a>.</p>
+            </div>
+            <form class="cwits-form" action="/cwits/order" method="post">
+              <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+              <label>Your name<input name="name" required="required" maxlength="120"/></label>
+              <label>Email address<input name="email" type="email" required="required" maxlength="254"/></label>
+              <label>Service<select name="service" required="required">
+                <option value="">Select a service</option><option>WordPress Website</option><option>Shopify Website</option>
+                <option>HTML/CSS/JavaScript Website</option><option>PHP/Python Web Application</option><option>Other</option>
+              </select></label>
+              <label>Approximate budget<input name="budget" placeholder="e.g. ₹5,000 – ₹10,000"/></label>
+              <label>Project details<textarea name="details" rows="4" placeholder="Tell us what you need..."></textarea></label>
+              <button class="cwits-btn primary" type="submit">Submit Enquiry</button>
+            </form>
+          </div>
+        </section>
+        <footer class="cwits-footer" id="contact"><div class="container">
+          <div><b>CYBER WORLD IT SECTOR</b><p>Innovation • Technology • Digital Solutions</p></div>
+          <div><a href="mailto:cyber9962@gmail.com">cyber9962@gmail.com</a><p>© <t t-esc="datetime.date.today().year"/> CWITS. All rights reserved.</p></div>
+        </div></footer>
+      </div>
+    </t>
+  </template>
+  <template id="order_result" name="CWITS Enquiry Result">
+    <t t-call="website.layout"><div class="container py-5">
+      <h1 t-esc="message"/>
+      <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+    </div></t>
+  </template>
+</odoo>
